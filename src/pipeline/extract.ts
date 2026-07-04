@@ -27,7 +27,9 @@ const MAX_BODY_CHARS = 1200;
 function formatDoc(doc: RawDoc): string {
   const title = doc.title ? `title: ${doc.title}\n` : "";
   const body =
-    doc.body.length > MAX_BODY_CHARS ? `${doc.body.slice(0, MAX_BODY_CHARS)}...` : doc.body;
+    doc.body.length > MAX_BODY_CHARS
+      ? `${doc.body.slice(0, MAX_BODY_CHARS)}...`
+      : doc.body;
   return `<doc id="${doc.id}">\n${title}${body}\n</doc>`;
 }
 

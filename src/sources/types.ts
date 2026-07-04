@@ -20,7 +20,8 @@ export interface CollectContext {
   politeDelayMs?: number | undefined;
 }
 
-export const USER_AGENT = "pain2prd (+https://github.com/yee346-source/pain2prd)";
+export const USER_AGENT =
+  "pain2prd (+https://github.com/yee346-source/pain2prd)";
 
 export function shapeError(source: SourceName, detail: string): SourceError {
   return new SourceError(

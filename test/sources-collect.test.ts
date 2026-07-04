@@ -32,7 +32,11 @@ sources:
       ["search.json", () => jsonResponse({ message: "Forbidden" }, 403)],
     ]);
 
-    const result = await collectAll(config, { fetchImpl, politeDelayMs: 0, env: {} });
+    const result = await collectAll(config, {
+      fetchImpl,
+      politeDelayMs: 0,
+      env: {},
+    });
 
     expect(result.docs).toHaveLength(1);
     expect(result.docs[0]?.source).toBe("hackernews");

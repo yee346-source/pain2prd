@@ -11,7 +11,10 @@ export class LlmError extends Error {}
 type ProviderFactory = (apiKey: string, modelId: string) => LanguageModel;
 
 /** Providers with dedicated AI SDK packages. */
-const NATIVE_PROVIDERS: Record<string, { apiKeyEnv: string; create: ProviderFactory }> = {
+const NATIVE_PROVIDERS: Record<
+  string,
+  { apiKeyEnv: string; create: ProviderFactory }
+> = {
   anthropic: {
     apiKeyEnv: "ANTHROPIC_API_KEY",
     create: (apiKey, modelId) => createAnthropic({ apiKey })(modelId),
@@ -34,17 +37,32 @@ export interface CompatibleProviderSpec {
 
 /** Built-in OpenAI-compatible providers. Anything else works via config llm.providers. */
 export const COMPATIBLE_PROVIDERS: Record<string, CompatibleProviderSpec> = {
-  openrouter: { baseURL: "https://openrouter.ai/api/v1", apiKeyEnv: "OPENROUTER_API_KEY" },
-  deepseek: { baseURL: "https://api.deepseek.com/v1", apiKeyEnv: "DEEPSEEK_API_KEY" },
+  openrouter: {
+    baseURL: "https://openrouter.ai/api/v1",
+    apiKeyEnv: "OPENROUTER_API_KEY",
+  },
+  deepseek: {
+    baseURL: "https://api.deepseek.com/v1",
+    apiKeyEnv: "DEEPSEEK_API_KEY",
+  },
   qwen: {
     baseURL: "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
     apiKeyEnv: "DASHSCOPE_API_KEY",
   },
   glm: { baseURL: "https://api.z.ai/api/paas/v4", apiKeyEnv: "ZHIPU_API_KEY" },
-  groq: { baseURL: "https://api.groq.com/openai/v1", apiKeyEnv: "GROQ_API_KEY" },
-  mistral: { baseURL: "https://api.mistral.ai/v1", apiKeyEnv: "MISTRAL_API_KEY" },
+  groq: {
+    baseURL: "https://api.groq.com/openai/v1",
+    apiKeyEnv: "GROQ_API_KEY",
+  },
+  mistral: {
+    baseURL: "https://api.mistral.ai/v1",
+    apiKeyEnv: "MISTRAL_API_KEY",
+  },
   xai: { baseURL: "https://api.x.ai/v1", apiKeyEnv: "XAI_API_KEY" },
-  moonshot: { baseURL: "https://api.moonshot.ai/v1", apiKeyEnv: "MOONSHOT_API_KEY" },
+  moonshot: {
+    baseURL: "https://api.moonshot.ai/v1",
+    apiKeyEnv: "MOONSHOT_API_KEY",
+  },
   ollama: { baseURL: "http://localhost:11434/v1" },
 };
 
@@ -63,7 +81,11 @@ export interface ResolvedModel {
   apiKeyEnv?: string;
 }
 
-function requireKey(env: NodeJS.ProcessEnv, apiKeyEnv: string, provider: string): string {
+function requireKey(
+  env: NodeJS.ProcessEnv,
+  apiKeyEnv: string,
+  provider: string,
+): string {
   const key = env[apiKeyEnv];
   if (!key) {
     throw new LlmError(
@@ -83,14 +105,20 @@ function compatibleModel(
   if (!spec.apiKeyEnv) {
     return {
       ...base,
-      model: createOpenAICompatible({ name: provider, baseURL: spec.baseURL })(modelId),
+      model: createOpenAICompatible({ name: provider, baseURL: spec.baseURL })(
+        modelId,
+      ),
     };
   }
   const apiKey = requireKey(env, spec.apiKeyEnv, provider);
   return {
     ...base,
     apiKeyEnv: spec.apiKeyEnv,
-    model: createOpenAICompatible({ name: provider, baseURL: spec.baseURL, apiKey })(modelId),
+    model: createOpenAICompatible({
+      name: provider,
+      baseURL: spec.baseURL,
+      apiKey,
+    })(modelId),
   };
 }
 
@@ -142,7 +170,9 @@ export interface StructuredCallOptions<T> {
 }
 
 /** One structured LLM call: prompt in, schema-validated object out. */
-export async function generateStructured<T>(options: StructuredCallOptions<T>): Promise<T> {
+export async function generateStructured<T>(
+  options: StructuredCallOptions<T>,
+): Promise<T> {
   const { model, schema, instructions, prompt, maxRetries } = options;
   try {
     const { output } = await generateText({
@@ -154,8 +184,11 @@ export async function generateStructured<T>(options: StructuredCallOptions<T>): 
     });
     return output;
   } catch (error) {
-    throw new LlmError(`structured LLM call failed: ${(error as Error).message}`, {
-      cause: error,
-    });
+    throw new LlmError(
+      `structured LLM call failed: ${(error as Error).message}`,
+      {
+        cause: error,
+      },
+    );
   }
 }

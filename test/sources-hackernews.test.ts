@@ -64,7 +64,9 @@ describe("collectHackernews", () => {
     expect(story?.title).toBe("Ask HN: Why is note taking still broken?");
     expect(story?.body).toBe("I have tried & abandoned dozens of apps.");
     expect(story?.score).toBe(120);
-    expect(comment?.body).toBe("Sync conflicts eat my notes' edits constantly.");
+    expect(comment?.body).toBe(
+      "Sync conflicts eat my notes' edits constantly.",
+    );
     expect(comment?.title).toBe("Ask HN: Why is note taking still broken?");
   });
 
@@ -82,7 +84,9 @@ describe("collectHackernews", () => {
   });
 
   it("throws a SourceError pointing at updates when the shape changed", async () => {
-    const { fetchImpl } = fetchRouter([["hn.algolia.com", () => jsonResponse({ surprise: true })]]);
+    const { fetchImpl } = fetchRouter([
+      ["hn.algolia.com", () => jsonResponse({ surprise: true })],
+    ]);
     await expect(
       collectHackernews(
         { queries: ["x"], limit: 10 },

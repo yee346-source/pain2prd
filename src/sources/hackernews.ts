@@ -1,7 +1,12 @@
 import { z } from "zod";
 import type { HackernewsSourceConfig } from "../config";
 import type { RawDoc } from "../types";
-import { type CollectContext, politePause, shapeError, SourceError } from "./types";
+import {
+  type CollectContext,
+  politePause,
+  SourceError,
+  shapeError,
+} from "./types";
 
 const hitSchema = z.object({
   objectID: z.string(),
@@ -88,7 +93,10 @@ export async function collectHackernews(
       }
       const parsed = responseSchema.safeParse(await response.json());
       if (!parsed.success) {
-        throw shapeError("hackernews", parsed.error.issues[0]?.message ?? "invalid shape");
+        throw shapeError(
+          "hackernews",
+          parsed.error.issues[0]?.message ?? "invalid shape",
+        );
       }
 
       nbPages = parsed.data.nbPages;

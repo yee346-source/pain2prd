@@ -1,7 +1,13 @@
 import { z } from "zod";
 import type { DiscordSourceConfig } from "../config";
 import type { RawDoc } from "../types";
-import { type CollectContext, politePause, shapeError, SourceError, USER_AGENT } from "./types";
+import {
+  type CollectContext,
+  politePause,
+  SourceError,
+  shapeError,
+  USER_AGENT,
+} from "./types";
 
 const API = "https://discord.com/api/v10";
 
@@ -29,7 +35,10 @@ const SETUP_HINT =
 
 function accessError(status: number, channelId: string): SourceError {
   if (status === 401) {
-    return new SourceError("discord", `Discord rejected the bot token (401). ${SETUP_HINT}`);
+    return new SourceError(
+      "discord",
+      `Discord rejected the bot token (401). ${SETUP_HINT}`,
+    );
   }
   return new SourceError(
     "discord",
@@ -46,7 +55,10 @@ export async function collectDiscord(
   const env = context.env ?? process.env;
   const token = env.DISCORD_BOT_TOKEN;
   if (!token) {
-    throw new SourceError("discord", `DISCORD_BOT_TOKEN is not set. ${SETUP_HINT}`);
+    throw new SourceError(
+      "discord",
+      `DISCORD_BOT_TOKEN is not set. ${SETUP_HINT}`,
+    );
   }
   const fetchImpl = context.fetchImpl ?? fetch;
   const delay = context.politeDelayMs ?? 300;
@@ -55,13 +67,18 @@ export async function collectDiscord(
   const docs: RawDoc[] = [];
 
   for (const channelId of config.channels) {
-    const infoResponse = await fetchImpl(`${API}/channels/${channelId}`, { headers });
+    const infoResponse = await fetchImpl(`${API}/channels/${channelId}`, {
+      headers,
+    });
     if (!infoResponse.ok) {
       throw accessError(infoResponse.status, channelId);
     }
     const info = channelSchema.safeParse(await infoResponse.json());
     if (!info.success) {
-      throw shapeError("discord", info.error.issues[0]?.message ?? "invalid channel shape");
+      throw shapeError(
+        "discord",
+        info.error.issues[0]?.message ?? "invalid channel shape",
+      );
     }
     const guildId = info.data.guild_id ?? "@me";
 
@@ -82,7 +99,10 @@ export async function collectDiscord(
       }
       const parsed = messagesSchema.safeParse(await response.json());
       if (!parsed.success) {
-        throw shapeError("discord", parsed.error.issues[0]?.message ?? "invalid messages shape");
+        throw shapeError(
+          "discord",
+          parsed.error.issues[0]?.message ?? "invalid messages shape",
+        );
       }
       if (parsed.data.length === 0) {
         break;

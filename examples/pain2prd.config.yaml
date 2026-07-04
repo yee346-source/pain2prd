@@ -1,0 +1,52 @@
+# Example pain2prd config.
+# Copy this to pain2prd.config.yaml in your project root and adjust it,
+# or run "pain2prd init" to generate a starter file interactively.
+
+# The topic drives the default search queries for every source that
+# does not specify its own "queries" list.
+topic: "ai coding assistants"
+
+sources:
+  # Hacker News needs zero credentials (free Algolia search API), so it
+  # is the best source to leave active for a first, zero-friction run.
+  hackernews:
+    queries:
+      - "ai coding assistant"
+      - "copilot alternative"
+    limit: 100 # default 100, max 1000
+
+  # Reddit works unauthenticated against public JSON endpoints at a low
+  # rate limit. Uncomment and add REDDIT_CLIENT_ID / REDDIT_CLIENT_SECRET
+  # to your .env for higher, more reliable throughput.
+  # reddit:
+  #   subreddits:
+  #     - programming
+  #     - ExperiencedDevs
+  #   queries: # optional, falls back to "topic" when omitted
+  #     - "copilot"
+  #     - "frustrating"
+  #   limit: 100 # default 100, max 1000
+
+  # Discord needs a bot token invited to the server you want to read,
+  # with the View Channel and Read Message History permissions.
+  # Set DISCORD_BOT_TOKEN in your .env before enabling this source.
+  # discord:
+  #   channels:
+  #     - "123456789012345678"
+  #   limit: 500 # default 500, max 1000
+
+llm:
+  # Model string is "provider/model". See the README's "LLM providers"
+  # section for the full list of built-in providers and their env vars.
+  model: anthropic/claude-sonnet-5
+
+  # Optional: register any OpenAI-compatible endpoint under a name of
+  # your choosing. Custom entries override built-in providers of the
+  # same name.
+  # providers:
+  #   myprovider:
+  #     baseURL: https://api.example.com/v1
+  #     apiKeyEnv: MYPROVIDER_API_KEY
+
+output:
+  dir: ./prd

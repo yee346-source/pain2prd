@@ -28,9 +28,9 @@ describe("resolveModel", () => {
   });
 
   it("throws an actionable error naming the missing env var", () => {
-    expect(() => resolveModel(llmConfig("anthropic/claude-sonnet-5"), {})).toThrow(
-      /ANTHROPIC_API_KEY/,
-    );
+    expect(() =>
+      resolveModel(llmConfig("anthropic/claude-sonnet-5"), {}),
+    ).toThrow(/ANTHROPIC_API_KEY/);
   });
 
   it("resolves a built-in OpenAI-compatible provider", () => {
@@ -60,9 +60,12 @@ describe("resolveModel", () => {
     myprovider:
       baseURL: https://api.example.com/v1
       apiKeyEnv: MYPROVIDER_API_KEY`;
-    const resolved = resolveModel(llmConfig("myprovider/some-model", providersBlock), {
-      MYPROVIDER_API_KEY: "sk-test",
-    });
+    const resolved = resolveModel(
+      llmConfig("myprovider/some-model", providersBlock),
+      {
+        MYPROVIDER_API_KEY: "sk-test",
+      },
+    );
     expect(resolved.provider).toBe("myprovider");
     expect(resolved.apiKeyEnv).toBe("MYPROVIDER_API_KEY");
   });
@@ -72,9 +75,9 @@ describe("resolveModel", () => {
     myprovider:
       baseURL: https://api.example.com/v1
       apiKeyEnv: MYPROVIDER_API_KEY`;
-    expect(() => resolveModel(llmConfig("myprovider/some-model", providersBlock), {})).toThrow(
-      /MYPROVIDER_API_KEY/,
-    );
+    expect(() =>
+      resolveModel(llmConfig("myprovider/some-model", providersBlock), {}),
+    ).toThrow(/MYPROVIDER_API_KEY/);
   });
 
   it("lets a custom provider override a built-in one", () => {
@@ -82,20 +85,30 @@ describe("resolveModel", () => {
     deepseek:
       baseURL: https://myproxy.example.com/v1
       apiKeyEnv: MY_DEEPSEEK_KEY`;
-    const resolved = resolveModel(llmConfig("deepseek/deepseek-chat", providersBlock), {
-      MY_DEEPSEEK_KEY: "sk-test",
-    });
+    const resolved = resolveModel(
+      llmConfig("deepseek/deepseek-chat", providersBlock),
+      {
+        MY_DEEPSEEK_KEY: "sk-test",
+      },
+    );
     expect(resolved.apiKeyEnv).toBe("MY_DEEPSEEK_KEY");
   });
 
   it("lists known providers when the prefix is unknown", () => {
-    expect(() => resolveModel(llmConfig("nosuch/model"), {})).toThrow(/anthropic.*deepseek/s);
+    expect(() => resolveModel(llmConfig("nosuch/model"), {})).toThrow(
+      /anthropic.*deepseek/s,
+    );
   });
 });
 
 describe("generateStructured", () => {
   const usage = {
-    inputTokens: { total: 10, noCache: 10, cacheRead: undefined, cacheWrite: undefined },
+    inputTokens: {
+      total: 10,
+      noCache: 10,
+      cacheRead: undefined,
+      cacheWrite: undefined,
+    },
     outputTokens: { total: 20, text: 20, reasoning: undefined },
   };
 

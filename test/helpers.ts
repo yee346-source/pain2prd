@@ -1,7 +1,12 @@
 import { MockLanguageModelV4 } from "ai/test";
 
 const mockUsage = {
-  inputTokens: { total: 10, noCache: 10, cacheRead: undefined, cacheWrite: undefined },
+  inputTokens: {
+    total: 10,
+    noCache: 10,
+    cacheRead: undefined,
+    cacheWrite: undefined,
+  },
   outputTokens: { total: 20, text: 20, reasoning: undefined },
 };
 
@@ -49,10 +54,15 @@ export interface RecordedRequest {
  * Routes are checked in order; first match wins.
  */
 export function fetchRouter(
-  routes: Array<[match: string, respond: (url: string, init?: RequestInit) => Response]>,
+  routes: Array<
+    [match: string, respond: (url: string, init?: RequestInit) => Response]
+  >,
 ): { fetchImpl: typeof fetch; requests: RecordedRequest[] } {
   const requests: RecordedRequest[] = [];
-  const fetchImpl = (async (input: Parameters<typeof fetch>[0], init?: RequestInit) => {
+  const fetchImpl = (async (
+    input: Parameters<typeof fetch>[0],
+    init?: RequestInit,
+  ) => {
     const url = String(input);
     requests.push({ url, init });
     for (const [match, respond] of routes) {

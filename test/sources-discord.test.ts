@@ -32,7 +32,10 @@ const messages = [
 describe("collectDiscord", () => {
   it("requires DISCORD_BOT_TOKEN", async () => {
     await expect(
-      collectDiscord({ channels: ["111"], limit: 10 }, { topic: "x", env: {}, politeDelayMs: 0 }),
+      collectDiscord(
+        { channels: ["111"], limit: 10 },
+        { topic: "x", env: {}, politeDelayMs: 0 },
+      ),
     ).rejects.toThrow(/DISCORD_BOT_TOKEN/);
   });
 
@@ -43,7 +46,12 @@ describe("collectDiscord", () => {
     ]);
     const docs = await collectDiscord(
       { channels: ["111"], limit: 10 },
-      { topic: "x", fetchImpl, politeDelayMs: 0, env: { DISCORD_BOT_TOKEN: "token" } },
+      {
+        topic: "x",
+        fetchImpl,
+        politeDelayMs: 0,
+        env: { DISCORD_BOT_TOKEN: "token" },
+      },
     );
 
     expect(docs).toHaveLength(1);
@@ -63,7 +71,12 @@ describe("collectDiscord", () => {
     await expect(
       collectDiscord(
         { channels: ["111"], limit: 10 },
-        { topic: "x", fetchImpl, politeDelayMs: 0, env: { DISCORD_BOT_TOKEN: "token" } },
+        {
+          topic: "x",
+          fetchImpl,
+          politeDelayMs: 0,
+          env: { DISCORD_BOT_TOKEN: "token" },
+        },
       ),
     ).rejects.toThrow(/invite|access|permission/i);
   });
@@ -76,7 +89,12 @@ describe("collectDiscord", () => {
     await expect(
       collectDiscord(
         { channels: ["111"], limit: 10 },
-        { topic: "x", fetchImpl, politeDelayMs: 0, env: { DISCORD_BOT_TOKEN: "token" } },
+        {
+          topic: "x",
+          fetchImpl,
+          politeDelayMs: 0,
+          env: { DISCORD_BOT_TOKEN: "token" },
+        },
       ),
     ).rejects.toThrow(SourceError);
   });

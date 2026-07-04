@@ -31,7 +31,10 @@ const customProviderSchema = z.object({
 const llmSchema = z.object({
   model: z
     .string()
-    .regex(/^[\w.-]+\/.+$/, 'must be "provider/model", e.g. "anthropic/claude-sonnet-5"'),
+    .regex(
+      /^[\w.-]+\/.+$/,
+      'must be "provider/model", e.g. "anthropic/claude-sonnet-5"',
+    ),
   providers: z.record(z.string(), customProviderSchema).default({}),
 });
 
@@ -43,11 +46,17 @@ const configSchema = z.object({
       discord: discordSourceSchema.optional(),
       hackernews: hackernewsSourceSchema.optional(),
     })
-    .refine((sources) => sources.reddit || sources.discord || sources.hackernews, {
-      message: "configure at least one source (reddit, discord, or hackernews)",
-    }),
+    .refine(
+      (sources) => sources.reddit || sources.discord || sources.hackernews,
+      {
+        message:
+          "configure at least one source (reddit, discord, or hackernews)",
+      },
+    ),
   llm: llmSchema.default({ model: DEFAULT_MODEL, providers: {} }),
-  output: z.object({ dir: z.string().min(1).default("./prd") }).default({ dir: "./prd" }),
+  output: z
+    .object({ dir: z.string().min(1).default("./prd") })
+    .default({ dir: "./prd" }),
 });
 
 export type Pain2PrdConfig = z.infer<typeof configSchema>;
@@ -64,7 +73,9 @@ export function parseConfig(yamlText: string): Pain2PrdConfig {
   try {
     data = parseYaml(yamlText);
   } catch (error) {
-    throw new ConfigError(`config is not valid YAML: ${(error as Error).message}`);
+    throw new ConfigError(
+      `config is not valid YAML: ${(error as Error).message}`,
+    );
   }
   const result = configSchema.safeParse(data);
   if (!result.success) {
@@ -83,7 +94,9 @@ export function loadConfig(path: string = DEFAULT_CONFIG_PATH): Pain2PrdConfig {
   try {
     text = readFileSync(path, "utf8");
   } catch {
-    throw new ConfigError(`config file not found at "${path}". Run "pain2prd init" to create one.`);
+    throw new ConfigError(
+      `config file not found at "${path}". Run "pain2prd init" to create one.`,
+    );
   }
   return parseConfig(text);
 }

@@ -19,11 +19,15 @@ describe("parseConfig", () => {
   });
 
   it("rejects a config without a topic", () => {
-    expect(() => parseConfig(`sources:\n  hackernews:\n    queries: ["x"]`)).toThrow(/topic/);
+    expect(() =>
+      parseConfig(`sources:\n  hackernews:\n    queries: ["x"]`),
+    ).toThrow(/topic/);
   });
 
   it("rejects a config with no sources", () => {
-    expect(() => parseConfig(`topic: x\nsources: {}`)).toThrow(/at least one source/i);
+    expect(() => parseConfig(`topic: x\nsources: {}`)).toThrow(
+      /at least one source/i,
+    );
   });
 
   it("rejects an llm model without a provider prefix", () => {
@@ -41,8 +45,12 @@ llm:
       apiKeyEnv: MYPROVIDER_API_KEY
 `;
     const config = parseConfig(yaml);
-    expect(config.llm.providers.myprovider?.baseURL).toBe("https://api.example.com/v1");
-    expect(config.llm.providers.myprovider?.apiKeyEnv).toBe("MYPROVIDER_API_KEY");
+    expect(config.llm.providers.myprovider?.baseURL).toBe(
+      "https://api.example.com/v1",
+    );
+    expect(config.llm.providers.myprovider?.apiKeyEnv).toBe(
+      "MYPROVIDER_API_KEY",
+    );
   });
 
   it("parses a full config with all three sources", () => {

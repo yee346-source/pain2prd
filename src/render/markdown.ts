@@ -23,7 +23,9 @@ function featureGroup(title: string, features: PrdFeature[]): string[] {
   return [
     `### ${title}`,
     "",
-    ...features.map((feature) => `- **${feature.name}**: ${feature.description}`),
+    ...features.map(
+      (feature) => `- **${feature.name}**: ${feature.description}`,
+    ),
     "",
   ];
 }

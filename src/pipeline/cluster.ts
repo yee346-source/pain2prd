@@ -43,7 +43,10 @@ export async function clusterPainPoints(
   const { model, topic } = options;
   const known = new Set(painPoints.map((painPoint) => painPoint.id));
   const list = painPoints
-    .map((painPoint) => `${painPoint.id} [severity ${painPoint.severity}]: ${painPoint.summary}`)
+    .map(
+      (painPoint) =>
+        `${painPoint.id} [severity ${painPoint.severity}]: ${painPoint.summary}`,
+    )
     .join("\n");
 
   const result = await generateStructured({

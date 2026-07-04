@@ -31,7 +31,10 @@ function painPoint(id: string, summary: string, severity: number): PainPoint {
 
 describe("extractPainPoints", () => {
   it("maps extracted pain points, assigns ids, and drops unknown doc refs", async () => {
-    const docs = [doc("hackernews:1", "sync is broken"), doc("hackernews:2", "search is bad")];
+    const docs = [
+      doc("hackernews:1", "sync is broken"),
+      doc("hackernews:2", "search is bad"),
+    ];
     const { model } = mockStructuredModel([
       {
         painPoints: [
@@ -53,7 +56,10 @@ describe("extractPainPoints", () => {
       },
     ]);
 
-    const painPoints = await extractPainPoints(docs, { model, topic: "note apps" });
+    const painPoints = await extractPainPoints(docs, {
+      model,
+      topic: "note apps",
+    });
 
     expect(painPoints).toHaveLength(1);
     expect(painPoints[0]?.id).toBe("pp-1");
@@ -71,12 +77,24 @@ describe("extractPainPoints", () => {
     const { model, calls } = mockStructuredModel([
       {
         painPoints: [
-          { docId: "hackernews:1", summary: "one", quote: "a", severity: 2, tags: [] },
+          {
+            docId: "hackernews:1",
+            summary: "one",
+            quote: "a",
+            severity: 2,
+            tags: [],
+          },
         ],
       },
       {
         painPoints: [
-          { docId: "hackernews:3", summary: "two", quote: "c", severity: 5, tags: [] },
+          {
+            docId: "hackernews:3",
+            summary: "two",
+            quote: "c",
+            severity: 5,
+            tags: [],
+          },
         ],
       },
     ]);
@@ -116,7 +134,10 @@ describe("clusterPainPoints", () => {
       },
     ]);
 
-    const clusters = await clusterPainPoints(painPoints, { model, topic: "note apps" });
+    const clusters = await clusterPainPoints(painPoints, {
+      model,
+      topic: "note apps",
+    });
 
     expect(clusters).toHaveLength(2);
     expect(clusters[0]?.id).toBe("cl-1");
@@ -134,7 +155,10 @@ describe("synthesizePrd", () => {
       description: "Sync destroys user data",
       painPointIds: ["pp-1", "pp-2"],
     };
-    const painPoints = [painPoint("pp-1", "sync loses data", 4), painPoint("pp-2", "conflicts", 5)];
+    const painPoints = [
+      painPoint("pp-1", "sync loses data", 4),
+      painPoint("pp-2", "conflicts", 5),
+    ];
     const { model } = mockStructuredModel([
       {
         title: "SafeSync",
@@ -143,7 +167,11 @@ describe("synthesizePrd", () => {
         targetUser: "Note-taking power users",
         proposedSolution: "CRDT-based sync engine.",
         features: [
-          { name: "Conflict-free merge", description: "CRDT merges", priority: "must" },
+          {
+            name: "Conflict-free merge",
+            description: "CRDT merges",
+            priority: "must",
+          },
         ],
         successMetrics: ["Zero reported data loss"],
         risks: ["CRDT complexity"],
@@ -152,7 +180,10 @@ describe("synthesizePrd", () => {
       },
     ]);
 
-    const prd = await synthesizePrd(cluster, painPoints, { model, topic: "note apps" });
+    const prd = await synthesizePrd(cluster, painPoints, {
+      model,
+      topic: "note apps",
+    });
 
     expect(prd.title).toBe("SafeSync");
     expect(prd.opportunity.frequency).toBe(2);

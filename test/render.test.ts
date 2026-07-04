@@ -14,12 +14,31 @@ const prd: Prd = {
       source: "hackernews",
     },
   ],
-  opportunity: { frequency: 12, severity: 4.2, hot: 4, useful: 5, complexity: 3, potential: 5 },
+  opportunity: {
+    frequency: 12,
+    severity: 4.2,
+    hot: 4,
+    useful: 5,
+    complexity: 3,
+    potential: 5,
+  },
   proposedSolution: "CRDT-based sync engine.",
   features: [
-    { name: "Conflict-free merge", description: "CRDT merges", priority: "must" },
-    { name: "Version history", description: "Browse old versions", priority: "should" },
-    { name: "Offline mode", description: "Full offline support", priority: "could" },
+    {
+      name: "Conflict-free merge",
+      description: "CRDT merges",
+      priority: "must",
+    },
+    {
+      name: "Version history",
+      description: "Browse old versions",
+      priority: "should",
+    },
+    {
+      name: "Offline mode",
+      description: "Full offline support",
+      priority: "could",
+    },
   ],
   successMetrics: ["Zero reported data loss"],
   risks: ["CRDT complexity"],
@@ -40,7 +59,9 @@ describe("prdToMarkdown", () => {
     expect(markdown).toContain("> Note sync that never loses an edit");
     expect(markdown).toContain("## Opportunity scorecard");
     expect(markdown).toContain("| Potential | 5/5 |");
-    expect(markdown).toContain("[hackernews](https://news.ycombinator.com/item?id=40000002)");
+    expect(markdown).toContain(
+      "[hackernews](https://news.ycombinator.com/item?id=40000002)",
+    );
     expect(markdown).toContain("### Must have");
     expect(markdown).toContain("**Conflict-free merge**");
     expect(markdown).toMatchSnapshot();

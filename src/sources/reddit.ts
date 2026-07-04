@@ -1,7 +1,13 @@
 import { z } from "zod";
 import type { RedditSourceConfig } from "../config";
 import type { RawDoc } from "../types";
-import { type CollectContext, politePause, shapeError, SourceError, USER_AGENT } from "./types";
+import {
+  type CollectContext,
+  politePause,
+  SourceError,
+  shapeError,
+  USER_AGENT,
+} from "./types";
 
 const postSchema = z.object({
   data: z.object({
@@ -36,15 +42,18 @@ async function maybeOAuthToken(
   if (!id || !secret) {
     return undefined;
   }
-  const response = await fetchImpl("https://www.reddit.com/api/v1/access_token", {
-    method: "POST",
-    headers: {
-      authorization: `Basic ${Buffer.from(`${id}:${secret}`).toString("base64")}`,
-      "content-type": "application/x-www-form-urlencoded",
-      "user-agent": USER_AGENT,
+  const response = await fetchImpl(
+    "https://www.reddit.com/api/v1/access_token",
+    {
+      method: "POST",
+      headers: {
+        authorization: `Basic ${Buffer.from(`${id}:${secret}`).toString("base64")}`,
+        "content-type": "application/x-www-form-urlencoded",
+        "user-agent": USER_AGENT,
+      },
+      body: "grant_type=client_credentials",
     },
-    body: "grant_type=client_credentials",
-  });
+  );
   if (!response.ok) {
     throw new SourceError(
       "reddit",
@@ -123,11 +132,17 @@ export async function collectReddit(
         );
       }
       if (!response.ok) {
-        throw new SourceError("reddit", `Reddit API returned ${response.status}. ${AUTH_HINT}`);
+        throw new SourceError(
+          "reddit",
+          `Reddit API returned ${response.status}. ${AUTH_HINT}`,
+        );
       }
       const parsed = listingSchema.safeParse(await response.json());
       if (!parsed.success) {
-        throw shapeError("reddit", parsed.error.issues[0]?.message ?? "invalid shape");
+        throw shapeError(
+          "reddit",
+          parsed.error.issues[0]?.message ?? "invalid shape",
+        );
       }
 
       for (const post of parsed.data.data.children) {

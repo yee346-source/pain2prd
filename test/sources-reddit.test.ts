@@ -11,7 +11,8 @@ const searchPage = {
           id: "abc123",
           permalink: "/r/notetaking/comments/abc123/why_is_sync_so_bad/",
           title: "Why is sync so bad in every note app?",
-          selftext: "I lose edits every week. Happy to pay for something that just works.",
+          selftext:
+            "I lose edits every week. Happy to pay for something that just works.",
           author: "u_frustrated",
           created_utc: 1780000000,
           score: 45,
@@ -25,7 +26,10 @@ const searchPage = {
 describe("collectReddit", () => {
   it("maps posts from subreddit search", async () => {
     const { fetchImpl, requests } = fetchRouter([
-      ["www.reddit.com/r/notetaking/search.json", () => jsonResponse(searchPage)],
+      [
+        "www.reddit.com/r/notetaking/search.json",
+        () => jsonResponse(searchPage),
+      ],
     ]);
     const docs = await collectReddit(
       { subreddits: ["notetaking"], queries: ["sync"], limit: 10 },
@@ -35,7 +39,9 @@ describe("collectReddit", () => {
     expect(docs).toHaveLength(1);
     const doc = docs[0];
     expect(doc?.id).toBe("reddit:abc123");
-    expect(doc?.url).toBe("https://www.reddit.com/r/notetaking/comments/abc123/why_is_sync_so_bad/");
+    expect(doc?.url).toBe(
+      "https://www.reddit.com/r/notetaking/comments/abc123/why_is_sync_so_bad/",
+    );
     expect(doc?.title).toBe("Why is sync so bad in every note app?");
     expect(doc?.body).toContain("I lose edits");
     expect(doc?.author).toBe("u_frustrated");
@@ -58,7 +64,9 @@ describe("collectReddit", () => {
   });
 
   it("dedupes the same post found via different queries", async () => {
-    const { fetchImpl } = fetchRouter([["search.json", () => jsonResponse(searchPage)]]);
+    const { fetchImpl } = fetchRouter([
+      ["search.json", () => jsonResponse(searchPage)],
+    ]);
     const docs = await collectReddit(
       { subreddits: ["notetaking"], queries: ["sync", "backup"], limit: 10 },
       { topic: "x", fetchImpl, politeDelayMs: 0 },
@@ -80,7 +88,10 @@ describe("collectReddit", () => {
 
   it("uses OAuth when credentials are present", async () => {
     const { fetchImpl, requests } = fetchRouter([
-      ["api/v1/access_token", () => jsonResponse({ access_token: "tok", expires_in: 3600 })],
+      [
+        "api/v1/access_token",
+        () => jsonResponse({ access_token: "tok", expires_in: 3600 }),
+      ],
       ["oauth.reddit.com", () => jsonResponse(searchPage)],
     ]);
     const docs = await collectReddit(
@@ -97,7 +108,9 @@ describe("collectReddit", () => {
   });
 
   it("throws a SourceError when the shape changed", async () => {
-    const { fetchImpl } = fetchRouter([["search.json", () => jsonResponse({ nope: 1 })]]);
+    const { fetchImpl } = fetchRouter([
+      ["search.json", () => jsonResponse({ nope: 1 })],
+    ]);
     await expect(
       collectReddit(
         { subreddits: ["notetaking"], queries: ["sync"], limit: 10 },

@@ -21,7 +21,12 @@ const prdLlmSchema = z.object({
   successMetrics: z.array(z.string()),
   risks: z.array(z.string()),
   openQuestions: z.array(z.string()),
-  scores: z.object({ hot: score, useful: score, complexity: score, potential: score }),
+  scores: z.object({
+    hot: score,
+    useful: score,
+    complexity: score,
+    potential: score,
+  }),
 });
 
 export interface SynthesizeOptions {
@@ -48,14 +53,18 @@ export async function synthesizePrd(
   options: SynthesizeOptions,
 ): Promise<Prd> {
   const { model, topic } = options;
-  const members = painPoints.filter((painPoint) => cluster.painPointIds.includes(painPoint.id));
+  const members = painPoints.filter((painPoint) =>
+    cluster.painPointIds.includes(painPoint.id),
+  );
   const bySeverity = [...members].sort((a, b) => b.severity - a.severity);
 
   const severityAvg =
     members.length === 0
       ? 0
       : Math.round(
-          (members.reduce((sum, painPoint) => sum + painPoint.severity, 0) / members.length) * 10,
+          (members.reduce((sum, painPoint) => sum + painPoint.severity, 0) /
+            members.length) *
+            10,
         ) / 10;
 
   const detail = bySeverity
