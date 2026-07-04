@@ -19,6 +19,7 @@
     "url": "git+https://github.com/yee346-source/pain2prd.git"
   },
   "type": "module",
+  "packageManager": "pnpm@11.7.0",
   "engines": {
     "node": ">=20.12"
   },
